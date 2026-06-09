@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "dWLFVQMMsXYmR8YL9Ummb+LoIwoYSKdL+fkFAEwA9Pg=",
+  "Source": "my-dotnet-app",
+  "BasePath": "_content/my-dotnet-app",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}
