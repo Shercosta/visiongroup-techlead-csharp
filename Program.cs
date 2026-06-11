@@ -136,6 +136,12 @@ app.Map("/ws/{roomId}", async (HttpContext context, RoomService roomService) =>
     // check if room exists
     var roomId = context.Request.RouteValues["roomId"]?.ToString();
 
+    if (roomId == null)
+    {
+        context.Response.StatusCode = 404;
+        return;
+    }
+
     Console.WriteLine($"RoomId: {roomId}");
 
     if (!roomService.Rooms.Any(r => r.Id == roomId))

@@ -31,3 +31,4 @@
 /var/projects/visiongroup/my-dotnet-app/obj/Debug/net8.0/my-dotnet-app.pdb
 /var/projects/visiongroup/my-dotnet-app/obj/Debug/net8.0/my-dotnet-app.genruntimeconfig.cache
 /var/projects/visiongroup/my-dotnet-app/obj/Debug/net8.0/ref/my-dotnet-app.dll
+/var/projects/visiongroup/my-dotnet-app/obj/Debug/net8.0/my-dotnet-app.sourcelink.json
