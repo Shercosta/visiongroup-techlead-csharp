@@ -57,6 +57,47 @@ app.MapPost("/rooms", (RoomService roomService, ChatRoom room) =>
     return Results.Json(room);
 });
 
+app.MapPut("/rooms/{roomId}", async (HttpContext ctx, RoomService rs, ChatRoom cr) =>
+{
+    var roomId = ctx.Request.RouteValues["roomId"]?.ToString();
+    if (roomId == null)
+    {
+        return Results.NotFound(new { message = "Room id not found" });
+    }
+    Console.WriteLine($"route id: {roomId}");
+    // Console.WriteLine($"RoomId: {cr.Id}"); // will always generate random id
+    Console.WriteLine($"Room Title New: {cr.Title}");
+
+    var room = rs.Rooms.Find(r => r.Id == roomId);
+    if (room == null)
+    {
+        return Results.NotFound(new { message = "Room not found" });
+    }
+
+    room.Title = cr.Title;
+
+    return Results.Json(room);
+});
+
+app.MapDelete("/rooms/{roomId}", async (HttpContext ctx, RoomService rs) =>
+{
+    var roomId = ctx.Request.RouteValues["roomId"]?.ToString();
+    if (roomId == null)
+    {
+        return Results.NotFound(new { message = "Room id not found" });
+    }
+
+    var room = rs.Rooms.Find(r => r.Id == roomId);
+    if (room == null)
+    {
+        return Results.NotFound(new { message = "Room not found" });
+    }
+
+    rs.Rooms.Remove(room);
+
+    return Results.Json(room);
+});
+
 // #region Rooms WebSocket
 
 // Free for all websocket
